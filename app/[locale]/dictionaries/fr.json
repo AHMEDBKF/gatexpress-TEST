@@ -1,0 +1,206 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "services": "Services",
+    "tracking": "Suivi",
+    "quote": "Devis",
+    "contact": "Contact",
+    "signIn": "Se Connecter",
+    "register": "S'inscrire"
+  },
+  "hero": {
+    "badge": "Entreprise Leader au Maroc",
+    "title": "Solutions de Transport et Logistique",
+    "titleHighlight": "Professionnelles",
+    "description": "Gateway Africa Transport Express est une entreprise marocaine spécialisée dans les services de transport routier et d'expédition entre les villes. Nous fournissons des solutions logistiques efficaces et fiables spécialement conçues pour répondre aux besoins des particuliers et des entreprises. Grâce à notre flotte moderne et notre expérience sur le terrain, nous garantissons un transport de marchandises rapide et sécurisé avec un suivi en temps réel et un respect strict des horaires. Chez GatExpress, nous croyons que la confiance et la crédibilité sont le fondement de notre relation avec les clients, et nous nous efforçons toujours de fournir la meilleure expérience de transport et un service client exceptionnel.",
+    "bookNow": "Réserver Maintenant",
+    "callUs": "Nous Appeler"
+  },
+  "stats": {
+    "packagesDelivered": "Colis Livrés",
+    "happyClients": "Clients Satisfaits",
+    "vehicles": "Véhicules",
+    "citiesCovered": "Villes Couvertes"
+  },
+  "tracking": {
+    "title": "Suivez Votre Colis",
+    "subtitle": "Suivez votre expédition en temps réel",
+    "cardTitle": "Système de Suivi Avancé",
+    "cardDescription": "Entrez votre code de suivi pour obtenir des informations détaillées sur votre expédition",
+    "placeholder": "Entrez le code de suivi",
+    "search": "Rechercher",
+    "delivered": "Colis livré avec succès",
+    "invalid": "Code de suivi invalide",
+    "location": "Localisation",
+    "date": "Date",
+    "time": "Heure"
+  },
+  "services": {
+    "title": "Nos Services Premium",
+    "subtitle": "Nous offrons une gamme complète de services de transport et de logistique conçus pour répondre à vos besoins",
+    "roadTransport": {
+      "title": "Transport Routier",
+      "description": "Services de transport rapides et sécurisés entre toutes les villes marocaines",
+      "features": ["Suivi en temps réel", "Assurance complète", "Livraison rapide"]
+    },
+    "expressShipping": {
+      "title": "Expédition Express",
+      "description": "Services d'expédition urgente pour colis et documents importants",
+      "features": ["Livraison le jour même", "Service 24/7", "Garantie de temps"]
+    },
+    "secureStorage": {
+      "title": "Stockage Sécurisé",
+      "description": "Entrepôts modernes et sécurisés pour le stockage des marchandises",
+      "features": ["Haute sécurité", "Surveillance continue", "Contrôle climatique"]
+    },
+    "requestService": "Demander le Service"
+  },
+  "quote": {
+    "title": "Devis de Prix",
+    "subtitle": "Remplissez le formulaire et nous vous contacterons dans les 24 heures",
+    "express": "Expédition Express",
+    "standard": "Expédition Standard",
+    "storage": "Stockage",
+    "fromCity": "Ville de Départ",
+    "toCity": "Ville de Destination",
+    "weight": "Poids du Colis (kg)",
+    "packages": "Nombre de Colis",
+    "goodsType": "Type de Marchandises",
+    "area": "Surface Requise (m²)",
+    "duration": "Durée de Stockage (mois)",
+    "fullName": "Nom Complet",
+    "phone": "Numéro de Téléphone",
+    "email": "Adresse Email",
+    "getQuote": "Obtenir un Devis Maintenant",
+    "getQuoteStandard": "Obtenir un Devis"
+  },
+  "about": {
+    "title": "Qui Sommes-Nous?",
+    "description": "GatExpress est une entreprise marocaine spécialisée dans les services de transport et de logistique, offrant des solutions efficaces et sécurisées pour le transport de marchandises entre différentes villes marocaines. Nous mettons à votre disposition un service fiable, rapide et flexible, qui répond aux besoins des particuliers et des entreprises. Grâce à une équipe expérimentée et une approche basée sur la qualité et le respect des délais, nous veillons à garantir une expérience de transport fluide de la collecte à la livraison, avec un suivi en temps réel et un service client disponible pour répondre à toutes vos questions.",
+    "continuousGrowth": "Croissance Continue",
+    "growthRate": "Croissance annuelle de 25%",
+    "guaranteedSecurity": "Sécurité Garantie",
+    "insurance": "Assurance complète sur tous les envois",
+    "joinClients": "Rejoignez Nos Clients",
+    "performanceReport": "Rapport de Performance"
+  },
+  "contact": {
+    "title": "Contactez-Nous",
+    "subtitle": "Nous sommes là pour vous servir 24h/24 et 7j/7",
+    "sendMessage": "Envoyer un Message",
+    "replyPromise": "Nous vous répondrons dans les plus brefs délais",
+    "fullName": "Nom Complet",
+    "phone": "Numéro de Téléphone",
+    "email": "Adresse Email",
+    "subject": "Sujet",
+    "message": "Votre Message",
+    "sendButton": "Envoyer le Message",
+    "callUs": "Nous Appeler",
+    "emailUs": "Nous Écrire",
+    "address": "Adresse",
+    "addressText": "Echemaia \n youssoufia, Maroc\ninfo@gatexpress.ma"
+  },
+  "footer": {
+    "tagline": "Votre partenaire de confiance dans le monde du transport et de la logistique",
+    "services": "Services",
+    "roadTransport": "Transport Routier",
+    "expressShipping": "Expédition Express",
+    "secureStorage": "Stockage Sécurisé",
+    "importantLinks": "Liens Importants",
+    "privacyPolicy": "Politique de Confidentialité",
+    "termsOfUse": "Conditions d'Utilisation",
+    "faq": "FAQ",
+    "customerSupport": "Support Client",
+    "followUs": "Suivez-Nous",
+    "copyright": "Tous droits réservés."
+  },
+  "auth": {
+    "register": {
+      "title": "Choisir le Type de Compte",
+      "subtitle": "Choisissez le type de compte que vous souhaitez créer avec nous",
+      "client": {
+        "title": "Client",
+        "description": "Créez un compte client pour envoyer et recevoir des colis et bénéficier des services d'expédition",
+        "button": "Créer un Compte Client",
+        "features": ["Suivi des colis", "Demander des devis", "Gérer les expéditions"]
+      },
+      "driver": {
+        "title": "Chauffeur",
+        "description": "Rejoignez l'équipe des chauffeurs et commencez à livrer des colis pour gagner de l'argent",
+        "button": "Créer un Compte Chauffeur",
+        "features": ["Recevoir des demandes de livraison", "Gérer les itinéraires", "Suivre les gains"]
+      },
+      "hasAccount": "Vous avez déjà un compte ?",
+      "signInLink": "Se connecter ici"
+    },
+    "clientRegister": {
+      "title": "Créer un Compte Client",
+      "subtitle": "Rejoignez GatExpress en tant que client et bénéficiez de services d'expédition rapides et sécurisés",
+      "fullName": "Nom Complet",
+      "email": "Adresse Email",
+      "phone": "Numéro de Téléphone",
+      "city": "Ville",
+      "address": "Adresse Complète",
+      "password": "Mot de Passe",
+      "confirmPassword": "Confirmer le Mot de Passe",
+      "submitButton": "Créer un Compte Client",
+      "submitting": "Création du compte en cours...",
+      "backToChoice": "Retour au choix du type de compte",
+      "termsAccept": "En créant un compte, vous acceptez nos conditions de service et notre politique de confidentialité."
+    },
+    "signin": {
+      "title": "Connexion",
+      "description": "Choisissez votre type de compte et entrez vos informations de connexion",
+      "client": "Client",
+      "driver": "Chauffeur",
+      "admin": "Administration",
+      "clientLogin": "Connexion Client",
+      "clientDescription": "Accédez à votre tableau de bord client et gérez vos colis",
+      "driverLogin": "Connexion Chauffeur",
+      "driverDescription": "Accédez aux demandes de livraison et gérez vos trajets",
+      "adminLogin": "Connexion Administration",
+      "adminDescription": "Accédez au tableau de bord administratif et surveillez le système",
+      "email": "Adresse Email",
+      "password": "Mot de Passe",
+      "passwordPlaceholder": "Entrez votre mot de passe",
+      "signIn": "Se Connecter",
+      "signingIn": "Connexion en cours...",
+      "demo": "Démo",
+      "demoCredentials": "Informations de Démonstration",
+      "noAccount": "Vous n'avez pas de compte ?",
+      "createAccount": "Créer un nouveau compte",
+      "adminTraditional": "Connexion depuis la page administrative traditionnelle",
+      "invalidCredentials": "Informations de connexion invalides",
+      "loginFailed": "Échec de la connexion. Veuillez réessayer."
+    },
+    "driverRegister": {
+      "title": "Créer un Compte Chauffeur",
+      "subtitle": "Rejoignez l'équipe des chauffeurs GatExpress et commencez à gagner de l'argent en livrant des colis",
+      "personalInfo": "Informations Personnelles",
+      "licenseInfo": "Informations du Permis de Conduire",
+      "vehicleInfo": "Informations du Véhicule",
+      "emergencyContact": "Contact d'Urgence",
+      "bankInfo": "Informations Bancaires",
+      "passwordInfo": "Mot de Passe",
+      "licenseNumber": "Numéro de Permis de Conduire",
+      "licenseExpiry": "Date d'Expiration du Permis",
+      "vehicleType": "Type de Véhicule",
+      "vehiclePlate": "Numéro de Plaque",
+      "vehicleModel": "Modèle du Véhicule",
+      "vehicleYear": "Année de Fabrication",
+      "emergencyContactName": "Nom du Contact d'Urgence",
+      "emergencyPhone": "Téléphone d'Urgence",
+      "bankAccount": "Numéro de Compte Bancaire (IBAN)",
+      "bankAccountNote": "Vous pouvez ajouter ces informations plus tard depuis votre compte",
+      "submitButton": "Créer un Compte Chauffeur",
+      "submitting": "Création du compte en cours...",
+      "reviewNote": "Votre demande d'adhésion en tant que chauffeur sera examinée par l'administration dans un délai de 24 à 48 heures. Vous recevrez un email de confirmation lors de l'approbation de votre demande.",
+      "vehicleTypes": {
+        "motorcycle": "Moto 🏍️",
+        "car": "Petite Voiture 🚗",
+        "van": "Fourgonnette 🚐",
+        "truck": "Petit Camion 🚚"
+      }
+    }
+  }
+}

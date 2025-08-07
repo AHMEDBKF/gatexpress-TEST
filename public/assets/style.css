@@ -1,0 +1,117 @@
+
+:root {
+  --red: #e53935;
+  --yellow: #fbc02d;
+  --light: #f9f9f9;
+  --dark: #333;
+  --white: #fff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--light);
+  color: var(--dark);
+}
+
+.container {
+  width: 80%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.header {
+  background: linear-gradient(to right, var(--red), var(--yellow));
+  color: var(--white);
+  padding: 40px 0;
+}
+
+.logo {
+  font-size: 60px;
+  font-weight: bold;
+}
+
+
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* يخلي logo على اليسار و nav على اليمين */
+}
+
+.nav {
+  display: flex;
+  gap: 30px; /* المسافة بين الروابط */
+}
+
+.nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 5px 10px;
+  transition: color 0.3s;
+}
+
+.nav a:hover {
+  color: var(--yellow);
+}
+
+
+.track-section, .services, .quote, .about, .contact {
+  padding: 20px 0;
+  background: var(--white);
+}
+
+h2 {
+  color: var(--red);
+}
+
+.card {
+  background: var(--light);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.track-form input, .contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.track-form button, .contact-form button, .btn {
+  background: var(--red);
+  color: var(--white);
+  padding: 10px 20px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.track-form button:hover, .btn:hover, .contact-form button:hover {
+  background: var(--yellow);
+  color: var(--dark);
+}
+
+.footer {
+  background: var(--dark);
+  color: var(--white);
+  text-align: center;
+  padding: 20px 0;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 30px;
+  text-decoration: none;
+}

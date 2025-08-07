@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GatExpress - Transport & Logistique</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo">GatExpress</div>
+      <nav class="nav">
+        <a href="#">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="#track">Suivi</a>
+        <a href="#devis">Devis</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="track-section" id="track">
+    <div class="container">
+      <h2>Suivez votre colis</h2>
+      <form class="track-form" onsubmit="trackPackage(event)">
+        <input type="text" id="trackCode" placeholder="Code de suivi" required />
+        <button type="submit">Rechercher</button>
+        <p id="trackResult"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <h2>Nos Services</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>🚚 Transport Routier</h3>
+          <p>Livraison rapide entre villes marocaines.</p>
+        </div>
+        <div class="card">
+          <h3>📦 Livraison Express</h3>
+          <p>Expéditions urgentes en toute sécurité.</p>
+        </div>
+        <div class="card">
+          <h3>🏢 Entreposage</h3>
+          <p>Stockage sécurisé de vos marchandises.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" id="devis">
+    <div class="container">
+      <h2>Demander un devis</h2>
+      <p>Obtenez une estimation rapide pour votre transport.</p>
+      <a href="#contact" class="btn">Contactez-nous</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <h2>Qui sommes-nous ?</h2>
+      <p>GatExpress est une entreprise marocaine spécialisée dans le transport, la logistique et l'import/export.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <form class="contact-form">
+        <input type="text" placeholder="Votre nom" required />
+        <input type="email" placeholder="Votre e-mail" required />
+        <textarea placeholder="Votre message" required></textarea>
+        <button type="submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 GatExpress. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/212612345678" class="whatsapp" target="_blank">💬</a>
+
+  <script src="script.js"></script>
+</body>
+</html>

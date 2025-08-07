@@ -1,0 +1,140 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "services": "Servicios",
+    "tracking": "Seguimiento",
+    "quote": "Cotización",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "badge": "Empresa Líder en Marruecos",
+    "title": "Soluciones Profesionales de Transporte y Logística",
+    "titleHighlight": "",
+    "description": "Gateway Africa Transport Express es una empresa marroquí especializada en servicios de transporte por carretera y envío entre ciudades. Proporcionamos soluciones logísticas efectivas y confiables específicamente diseñadas para satisfacer las necesidades de individuos y empresas. Gracias a nuestra flota moderna y experiencia en el campo, garantizamos transporte de mercancías rápido y seguro con seguimiento en tiempo real y cumplimiento estricto de horarios. En GatExpress, creemos que la confianza y credibilidad son la base de nuestra relación con los clientes, y siempre nos esforzamos por brindar la mejor experiencia de transporte y servicio al cliente excepcional.",
+    "bookNow": "Reservar Ahora",
+    "callUs": "Llámanos"
+  },
+  "stats": {
+    "packagesDelivered": "Paquetes Entregados",
+    "happyClients": "Clientes Satisfechos",
+    "vehicles": "Vehículos",
+    "citiesCovered": "Ciudades Cubiertas"
+  },
+  "tracking": {
+    "title": "Rastrea Tu Paquete",
+    "subtitle": "Sigue tu envío en tiempo real",
+    "cardTitle": "Sistema de Seguimiento Avanzado",
+    "cardDescription": "Ingresa tu código de seguimiento para obtener información detallada sobre tu envío",
+    "placeholder": "Ingresa el código de seguimiento",
+    "search": "Buscar",
+    "delivered": "Paquete entregado exitosamente",
+    "invalid": "Código de seguimiento inválido",
+    "location": "Ubicación",
+    "date": "Fecha",
+    "time": "Hora"
+  },
+  "services": {
+    "title": "Nuestros Servicios Premium",
+    "subtitle": "Ofrecemos una gama completa de servicios de transporte y logística diseñados para satisfacer sus necesidades",
+    "roadTransport": {
+      "title": "Transporte Terrestre",
+      "description": "Servicios de transporte rápidos y seguros entre todas las ciudades marroquíes",
+      "features": ["Seguimiento en tiempo real", "Seguro integral", "Entrega rápida"]
+    },
+    "expressShipping": {
+      "title": "Envío Express",
+      "description": "Servicios de envío urgente para paquetes y documentos importantes",
+      "features": ["Entrega el mismo día", "Servicio 24/7", "Garantía de tiempo"]
+    },
+    "secureStorage": {
+      "title": "Almacenamiento Seguro",
+      "description": "Almacenes modernos y seguros para el almacenamiento de mercancías",
+      "features": ["Alta seguridad", "Monitoreo continuo", "Control climático"]
+    },
+    "requestService": "Solicitar Servicio"
+  },
+  "quote": {
+    "title": "Cotización de Precio",
+    "subtitle": "Completa el formulario y te contactaremos en 24 horas",
+    "express": "Envío Express",
+    "standard": "Envío Estándar",
+    "storage": "Almacenamiento",
+    "fromCity": "Ciudad de Origen",
+    "toCity": "Ciudad de Destino",
+    "weight": "Peso del Paquete (kg)",
+    "packages": "Número de Paquetes",
+    "goodsType": "Tipo de Mercancías",
+    "area": "Área Requerida (m²)",
+    "duration": "Duración del Almacenamiento (meses)",
+    "fullName": "Nombre Completo",
+    "phone": "Número de Teléfono",
+    "email": "Dirección de Email",
+    "getQuote": "Obtener Cotización Ahora",
+    "getQuoteStandard": "Obtener Cotización"
+  },
+  "about": {
+    "title": "¿Quiénes Somos?",
+    "description": "GatExpress es una empresa marroquí especializada en servicios de transporte y logística, que ofrece soluciones eficaces y seguras para el transporte de mercancías entre diferentes ciudades marroquíes. Ponemos a su disposición un servicio confiable, rápido y flexible, que satisface las necesidades tanto de particulares como de empresas. Gracias a un equipo experimentado y un enfoque basado en la calidad y el cumplimiento de plazos, nos aseguramos de garantizar una experiencia de transporte fluida desde la recogida hasta la entrega, con seguimiento en tiempo real y servicio al cliente disponible para responder a todas sus consultas.",
+    "continuousGrowth": "Crecimiento Continuo",
+    "growthRate": "Crecimiento anual del 25%",
+    "guaranteedSecurity": "Seguridad Garantizada",
+    "insurance": "Seguro integral en todos los envíos",
+    "joinClients": "Únete a Nuestros Clientes",
+    "performanceReport": "Reporte de Rendimiento"
+  },
+  "contact": {
+    "title": "Contáctanos",
+    "subtitle": "Estamos aquí para servirte las 24 horas del día, los 7 días de la semana",
+    "sendMessage": "Enviar Mensaje",
+    "replyPromise": "Te responderemos lo antes posible",
+    "fullName": "Nombre Completo",
+    "phone": "Número de Teléfono",
+    "email": "Dirección de Email",
+    "subject": "Asunto",
+    "message": "Tu Mensaje",
+    "sendButton": "Enviar Mensaje",
+    "callUs": "Llámanos",
+    "emailUs": "Escríbenos",
+    "address": "Dirección",
+    "addressText": "Echemaia \nyoussoufia, Marruecos\ninfo@gatexpress.ma"
+  },
+  "footer": {
+    "tagline": "Su socio de confianza en el mundo del transporte y la logística",
+    "services": "Servicios",
+    "roadTransport": "Transporte Terrestre",
+    "expressShipping": "Envío Express",
+    "secureStorage": "Almacenamiento Seguro",
+    "importantLinks": "Enlaces Importantes",
+    "privacyPolicy": "Política de Privacidad",
+    "termsOfUse": "Términos de Uso",
+    "faq": "Preguntas Frecuentes",
+    "customerSupport": "Soporte al Cliente",
+    "followUs": "Síguenos",
+    "copyright": "Todos los derechos reservados."
+  },
+  "signin": {
+    "title": "Iniciar Sesión",
+    "description": "Elige tu tipo de cuenta e ingresa tus credenciales para iniciar sesión",
+    "client": "Cliente",
+    "driver": "Conductor",
+    "admin": "Administrador",
+    "clientLogin": "Inicio de Sesión del Cliente",
+    "clientDescription": "Accede a tu panel de cliente y gestiona tus paquetes",
+    "driverLogin": "Inicio de Sesión del Conductor",
+    "driverDescription": "Accede a las solicitudes de entrega y gestiona tus viajes",
+    "adminLogin": "Inicio de Sesión del Administrador",
+    "adminDescription": "Accede al panel administrativo y monitorea el sistema",
+    "email": "Dirección de Correo Electrónico",
+    "password": "Contraseña",
+    "passwordPlaceholder": "Ingresa tu contraseña",
+    "signIn": "Iniciar Sesión",
+    "signingIn": "Iniciando sesión...",
+    "demo": "Demo",
+    "demoCredentials": "Credenciales de Demostración",
+    "noAccount": "¿No tienes una cuenta?",
+    "createAccount": "Crear una nueva cuenta",
+    "adminTraditional": "Iniciar sesión desde la página administrativa tradicional",
+    "invalidCredentials": "Credenciales inválidas",
+    "loginFailed": "Error al iniciar sesión. Inténtalo de nuevo."
+  }
+}
