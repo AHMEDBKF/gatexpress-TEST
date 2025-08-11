@@ -1,4 +1,4 @@
-import type React from "react"
+import React from "react"
 import type { Metadata } from "next"
 import { Inter, Cairo } from "next/font/google"
 import "../globals.css"
@@ -16,14 +16,14 @@ export const metadata: Metadata = {
   description: "Professional transport and logistics solutions",
 }
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
   params,
 }: {
   children: React.ReactNode
   params: Promise<{ locale: string }>
 }) {
-  const { locale } = await params
+  const { locale } = React.use(params)
   const isRTL = locale === "ar"
 
   return (

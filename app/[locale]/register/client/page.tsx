@@ -79,7 +79,7 @@ function RegisterClientComponent({ locale }: { locale: string }) {
       const data = await response.json()
 
       if (data.success) {
-        alert("تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.")
+        alert("تم إنشاء الحساب بنجاح! تحقق من بريدك الإلكتروني للتفعيل.")
         router.push(`/${locale}/signin`)  // تم تصحيح المسار
       } else {
         alert(data.message || "فشل إنشاء الحساب. حاول مرة أخرى.")
@@ -276,8 +276,7 @@ function RegisterClientComponent({ locale }: { locale: string }) {
   )
 }
 
-export default async function RegisterClient({ params }: RegisterClientProps) {
-  const { locale } = await params // تم إصلاح استخراج locale لـ Next.js 15
-  
+export default function RegisterClient({ params }: RegisterClientProps) {
+  const { locale } = React.use(params) as { locale: string }
   return <RegisterClientComponent locale={locale} />
 }

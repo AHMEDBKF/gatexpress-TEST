@@ -36,9 +36,23 @@ export default function UsersListPage() {
   const fetchUsers = async () => {
     setLoading(true);
     try {
-      const response = await fetch('/api/users/list');
+      const response = await fetch('/api/auth/register-unified');
       const result = await response.json();
-      setData(result);
+      if (result.success) {
+        // تحويل البيانات للتوافق مع الواجهة
+        const transformedData = {
+          success: true,
+          total_users: result.total,
+          summary: {
+            clients: result.users.filter((u: any) => u.user_type === 'CLIENT').length,
+            drivers: result.users.filter((u: any) => u.user_type === 'DRIVER').length,
+            admins: result.users.filter((u: any) => u.user_type === 'ADMIN').length,
+          },
+          users: result.users,
+          message: result.message
+        };
+        setData(transformedData);
+      }
     } catch (error) {
       console.error('Error fetching users:', error);
     } finally {

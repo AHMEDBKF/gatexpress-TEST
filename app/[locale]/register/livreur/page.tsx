@@ -22,7 +22,7 @@ const dictionaries = {
 }
 
 interface RegisterLivreurProps {
-  params: Promise<{ locale: string }>
+  params: { locale: string }
 }
 
 function RegisterLivreurComponent({ locale }: { locale: string }) {
@@ -97,7 +97,7 @@ function RegisterLivreurComponent({ locale }: { locale: string }) {
       const data = await response.json()
 
       if (data.success) {
-        alert("تم إنشاء حساب السائق بنجاح! سيتم مراجعة طلبك قريباً.")
+        alert("تم إنشاء حساب السائق بنجاح! سيتم مراجعة طلبك قريباً. تحقق من بريدك للتفعيل.")
         router.push(`/${locale}/signin`)  // تم تصحيح المسار
       } else {
         alert(data.message || "فشل إنشاء الحساب. حاول مرة أخرى.")
@@ -494,7 +494,7 @@ function RegisterLivreurComponent({ locale }: { locale: string }) {
   )
 }
 
-export default async function RegisterLivreur({ params }: RegisterLivreurProps) {
-  const { locale } = await params
+export default function RegisterLivreur({ params }: RegisterLivreurProps) {
+  const { locale } = params
   return <RegisterLivreurComponent locale={locale} />
 }

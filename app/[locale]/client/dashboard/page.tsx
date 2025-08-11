@@ -1,45 +1,12 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import React from 'react'
+import { useState, useEffect } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { 
-  Package, 
-  Truck, 
-  Clock, 
-  CheckCircle, 
-  AlertCircle, 
-  Plus,
-  Eye,
-  Download,
-  LogOut,
-  User,
-  Settings,
-  BarChart3,
-  MessageCircle,
-  Zap
-} from "lucide-react"
+import { Package, Plus, Truck, MapPin, Clock, Eye, User, Settings, Bell } from "lucide-react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
-import NotificationCenter from "@/components/notification-center"
-import LiveChat from "@/components/live-chat"
-import DashboardAnalytics from "@/components/dashboard-analytics"
-import QuickActions from "@/components/quick-actions"
-
-// Import all dictionaries
-import arDict from "../../dictionaries/ar.json"
-import enDict from "../../dictionaries/en.json"
-import frDict from "../../dictionaries/fr.json"
-import esDict from "../../dictionaries/es.json"
-
-const dictionaries = {
-  ar: arDict,
-  en: enDict,
-  fr: frDict,
-  es: esDict
-}
 
 interface ClientDashboardProps {
   params: Promise<{
@@ -48,318 +15,228 @@ interface ClientDashboardProps {
 }
 
 export default function ClientDashboard({ params }: ClientDashboardProps) {
-  const [dict, setDict] = useState(dictionaries.en)
   const [locale, setLocale] = useState('en')
-  const [isRTL, setIsRTL] = useState(false)
-  const router = useRouter()
+  const [user, setUser] = useState<any>(null)
 
   useEffect(() => {
-    params.then(({ locale: paramLocale }) => {
-      setLocale(paramLocale)
-      setIsRTL(paramLocale === 'ar')
-      const selectedDict = dictionaries[paramLocale as keyof typeof dictionaries] || dictionaries.en
-      setDict(selectedDict)
-    })
+    async function init() {
+      try {
+        const p = await params
+        setLocale(p.locale)
+        
+        // Get user from localStorage or session
+        const userData = localStorage.getItem('user')
+        if (userData) {
+          setUser(JSON.parse(userData))
+        }
+      } catch (error) {
+        console.error('Error loading dashboard:', error)
+      }
+    }
+    init()
   }, [params])
 
-  const handleLogout = () => {
-    document.cookie = 'auth_token=; path=/; max-age=0'
-    document.cookie = 'user_role=; path=/; max-age=0'
-    router.push(`/${locale}/signin`)
-  }
-
-  // Mock data for demonstration
-  const stats = [
-    { title: "إجمالي الطرود", value: "45", icon: Package, color: "text-blue-600" },
-    { title: "قيد التوصيل", value: "8", icon: Truck, color: "text-yellow-600" },
-    { title: "تم التسليم", value: "32", icon: CheckCircle, color: "text-green-600" },
-    { title: "في الانتظار", value: "5", icon: Clock, color: "text-orange-600" },
-  ]
-
-  const recentShipments = [
+  const packages = [
     {
-      id: "PKG001",
-      recipient: "أحمد محمد",
-      destination: "الرباط",
-      status: "تم التسليم",
-      date: "2025-01-20",
-      statusColor: "bg-green-100 text-green-800"
+      id: 'PKG-001',
+      description: 'Electronics Package',
+      destination: 'Casablanca',
+      status: 'in_transit',
+      date: '2024-08-10',
+      price: '150 MAD'
     },
     {
-      id: "PKG002", 
-      recipient: "فاطمة علي",
-      destination: "فاس",
-      status: "قيد التوصيل",
-      date: "2025-01-22",
-      statusColor: "bg-yellow-100 text-yellow-800"
+      id: 'PKG-002',
+      description: 'Documents',
+      destination: 'Rabat',
+      status: 'delivered',
+      date: '2024-08-08',
+      price: '80 MAD'
     },
     {
-      id: "PKG003",
-      recipient: "محمد الأمين",
-      destination: "مراكش",
-      status: "في الانتظار",
-      date: "2025-01-22",
-      statusColor: "bg-orange-100 text-orange-800"
+      id: 'PKG-003',
+      description: 'Clothing Items',
+      destination: 'Marrakech',
+      status: 'pending',
+      date: '2024-08-11',
+      price: '200 MAD'
     }
   ]
 
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'delivered': return 'bg-green-100 text-green-800'
+      case 'in_transit': return 'bg-blue-100 text-blue-800'
+      case 'pending': return 'bg-yellow-100 text-yellow-800'
+      default: return 'bg-gray-100 text-gray-800'
+    }
+  }
+
+  const getStatusText = (status: string) => {
+    switch (status) {
+      case 'delivered': return locale === 'ar' ? 'تم التسليم' : 'Delivered'
+      case 'in_transit': return locale === 'ar' ? 'في الطريق' : 'In Transit'
+      case 'pending': return locale === 'ar' ? 'في الانتظار' : 'Pending'
+      default: return status
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-gray-50" dir={isRTL ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-gray-50" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       {/* Header */}
-      <header className="bg-white shadow-sm border-b">
+      <div className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex justify-between items-center py-4">
             <div className="flex items-center space-x-4">
-              <Package className="h-8 w-8 text-red-600" />
+              <div className="bg-red-600 p-2 rounded-lg">
+                <Truck className="h-6 w-6 text-white" />
+              </div>
               <div>
-                <h1 className="text-xl font-semibold text-gray-900">لوحة تحكم العميل</h1>
-                <p className="text-sm text-gray-500">أهلاً بك، أحمد محمد</p>
+                <h1 className="text-2xl font-bold text-gray-900">
+                  {locale === 'ar' ? 'لوحة تحكم العميل' : 'Client Dashboard'}
+                </h1>
+                <p className="text-gray-600">
+                  {locale === 'ar' ? 'مرحباً' : 'Welcome'} {user?.fullName || user?.full_name || 'Client'}
+                </p>
               </div>
             </div>
             
             <div className="flex items-center space-x-4">
-              <NotificationCenter locale={locale} />
-              <Link href={`/${locale}/client/profile`}>
-                <Button variant="outline" size="sm">
-                  <User className="h-4 w-4 mr-2" />
-                  الملف الشخصي
-                </Button>
-              </Link>
-              <Link href={`/${locale}/client/settings`}>
-                <Button variant="outline" size="sm">
-                  <Settings className="h-4 w-4 mr-2" />
-                  الإعدادات
-                </Button>
-              </Link>
-              <Button variant="outline" size="sm" onClick={handleLogout}>
-                <LogOut className="h-4 w-4 mr-2" />
-                تسجيل الخروج
+              <Button variant="outline" size="sm">
+                <Bell className="h-4 w-4 mr-2" />
+                {locale === 'ar' ? 'الإشعارات' : 'Notifications'}
+              </Button>
+              <Button variant="outline" size="sm">
+                <User className="h-4 w-4 mr-2" />
+                {locale === 'ar' ? 'الملف الشخصي' : 'Profile'}
+              </Button>
+              <Button variant="outline" size="sm">
+                <Settings className="h-4 w-4 mr-2" />
+                {locale === 'ar' ? 'الإعدادات' : 'Settings'}
               </Button>
             </div>
           </div>
         </div>
-      </header>
+      </div>
 
+      {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Tabs defaultValue="overview" className="space-y-8">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="overview" className="flex items-center space-x-2">
-              <Package className="h-4 w-4" />
-              <span>لوحة التحكم</span>
-            </TabsTrigger>
-            <TabsTrigger value="analytics" className="flex items-center space-x-2">
-              <BarChart3 className="h-4 w-4" />
-              <span>التحليلات</span>
-            </TabsTrigger>
-            <TabsTrigger value="activity" className="flex items-center space-x-2">
-              <Clock className="h-4 w-4" />
-              <span>النشاط الأخير</span>
-            </TabsTrigger>
-          </TabsList>
-
-          {/* Overview Tab */}
-          <TabsContent value="overview" className="space-y-8">
-            {/* Welcome Section */}
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">مرحباً بك في لوحة التحكم</h2>
-              <p className="text-gray-600">إدارة شحناتك وتتبع طرودك بسهولة</p>
-            </div>
-
-            {/* Quick Actions */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <Link href={`/${locale}/client/new-order`}>
-                <Card className="hover:shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer group">
-                  <CardContent className="flex items-center p-6">
-                    <div className="p-3 rounded-full bg-red-100 group-hover:bg-red-200 transition-colors">
-                      <Plus className="h-8 w-8 text-red-600" />
-                    </div>
-                    <div className="mr-4">
-                      <h3 className="font-semibold text-gray-900 group-hover:text-red-600 transition-colors">طلب شحنة جديدة</h3>
-                      <p className="text-sm text-gray-500">إنشاء طلب شحن جديد</p>
-                      <Badge variant="secondary" className="mt-1">سريع</Badge>
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-
-              <Link href={`/${locale}/client/tracking`}>
-                <Card className="hover:shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer group">
-                  <CardContent className="flex items-center p-6">
-                    <div className="p-3 rounded-full bg-blue-100 group-hover:bg-blue-200 transition-colors">
-                      <Eye className="h-8 w-8 text-blue-600" />
-                    </div>
-                    <div className="mr-4">
-                      <h3 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">تتبع الطرود</h3>
-                      <p className="text-sm text-gray-500">تابع حالة شحناتك</p>
-                      <Badge variant="secondary" className="mt-1">مباشر</Badge>
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-
-              <Card className="hover:shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer group">
-                <CardContent className="flex items-center p-6">
-                  <div className="p-3 rounded-full bg-green-100 group-hover:bg-green-200 transition-colors">
-                    <Download className="h-8 w-8 text-green-600" />
+        {/* Quick Actions */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <Link href={`/${locale}/create-package`}>
+            <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-3">
+                  <div className="bg-red-100 p-3 rounded-full">
+                    <Plus className="h-6 w-6 text-red-600" />
                   </div>
-                  <div className="mr-4">
-                    <h3 className="font-semibold text-gray-900 group-hover:text-green-600 transition-colors">تقارير الشحن</h3>
-                    <p className="text-sm text-gray-500">تحميل تقارير مفصلة</p>
-                    <Badge variant="secondary" className="mt-1">PDF</Badge>
+                  <div>
+                    <h3 className="font-semibold text-lg">
+                      {locale === 'ar' ? 'إرسال طرد جديد' : 'Send New Package'}
+                    </h3>
+                    <p className="text-gray-600 text-sm">
+                      {locale === 'ar' ? 'إنشاء طلب شحن جديد' : 'Create new shipping request'}
+                    </p>
                   </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Statistics */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-              {stats.map((stat, index) => (
-                <Card key={index} className="hover:shadow-lg transition-shadow">
-                  <CardContent className="flex items-center p-6">
-                    <div className="p-3 rounded-full bg-gray-100">
-                      <stat.icon className={`h-8 w-8 ${stat.color}`} />
-                    </div>
-                    <div className="mr-4">
-                      <p className="text-sm font-medium text-gray-600">{stat.title}</p>
-                      <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
-                      <div className="flex items-center text-green-600 text-xs mt-1">
-                        <CheckCircle className="h-3 w-3 mr-1" />
-                        نشط
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            {/* Recent Shipments */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Package className="h-5 w-5 mr-2" />
-                  الشحنات الأخيرة
-                </CardTitle>
-                <CardDescription>
-                  آخر شحناتك والحالة الحالية لكل منها
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {recentShipments.map((shipment) => (
-                    <div key={shipment.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition-colors">
-                      <div className="flex items-center space-x-4">
-                        <div className="bg-red-100 p-2 rounded-full">
-                          <Package className="h-4 w-4 text-red-600" />
-                        </div>
-                        <div>
-                          <p className="font-medium text-gray-900">#{shipment.id}</p>
-                          <p className="text-sm text-gray-500">إلى: {shipment.recipient}</p>
-                          <p className="text-sm text-gray-500">{shipment.destination}</p>
-                        </div>
-                      </div>
-                      
-                      <div className="text-right">
-                        <Badge className={shipment.statusColor}>
-                          {shipment.status}
-                        </Badge>
-                        <p className="text-sm text-gray-500 mt-1">{shipment.date}</p>
-                        <Button variant="outline" size="sm" className="mt-2">
-                          <Eye className="h-3 w-3 mr-1" />
-                          تتبع
-                        </Button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                
-                <div className="text-center mt-6">
-                  <Button variant="outline">
-                    عرض جميع الشحنات
-                  </Button>
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
+          </Link>
 
-          {/* Analytics Tab */}
-          <TabsContent value="analytics">
-            <DashboardAnalytics locale={locale} />
-          </TabsContent>
+          <Link href={`/${locale}/my-packages`}>
+            <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-3">
+                  <div className="bg-blue-100 p-3 rounded-full">
+                    <Package className="h-6 w-6 text-blue-600" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg">
+                      {locale === 'ar' ? 'طرودي' : 'My Packages'}
+                    </h3>
+                    <p className="text-gray-600 text-sm">
+                      {locale === 'ar' ? 'عرض جميع الطرود' : 'View all packages'}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
 
-          {/* Activity Tab */}
-          <TabsContent value="activity">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle>النشاط الأخير</CardTitle>
-                  <CardDescription>آخر الأنشطة على حسابك</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {[
-                      { action: "إنشاء شحنة جديدة", time: "منذ 2 ساعة", icon: Plus },
-                      { action: "تتبع طرد PKG002", time: "منذ 4 ساعات", icon: Eye },
-                      { action: "تحديث الملف الشخصي", time: "منذ يوم", icon: User },
-                      { action: "تنزيل تقرير شهري", time: "منذ يومين", icon: Download }
-                    ].map((activity, index) => (
-                      <div key={index} className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50">
-                        <div className="p-2 rounded-full bg-blue-100">
-                          <activity.icon className="h-4 w-4 text-blue-600" />
-                        </div>
-                        <div className="flex-1">
-                          <p className="font-medium text-gray-900">{activity.action}</p>
-                          <p className="text-sm text-gray-500">{activity.time}</p>
-                        </div>
+          <Link href={`/${locale}/tracking`}>
+            <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-3">
+                  <div className="bg-green-100 p-3 rounded-full">
+                    <MapPin className="h-6 w-6 text-green-600" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg">
+                      {locale === 'ar' ? 'تتبع الطرود' : 'Track Packages'}
+                    </h3>
+                    <p className="text-gray-600 text-sm">
+                      {locale === 'ar' ? 'تتبع موقع طرودك' : 'Track your packages'}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+        </div>
+
+        {/* Recent Packages */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center space-x-2">
+              <Package className="h-5 w-5" />
+              <span>{locale === 'ar' ? 'الطرود الأخيرة' : 'Recent Packages'}</span>
+            </CardTitle>
+            <CardDescription>
+              {locale === 'ar' ? 'آخر الطرود التي أرسلتها' : 'Your latest shipping requests'}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {packages.map((pkg) => (
+                <div key={pkg.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                  <div className="flex items-center space-x-4">
+                    <div className="bg-gray-100 p-2 rounded">
+                      <Package className="h-4 w-4 text-gray-600" />
+                    </div>
+                    <div>
+                      <h4 className="font-medium">{pkg.description}</h4>
+                      <div className="flex items-center space-x-2 text-sm text-gray-600">
+                        <MapPin className="h-3 w-3" />
+                        <span>{pkg.destination}</span>
+                        <Clock className="h-3 w-3 ml-2" />
+                        <span>{pkg.date}</span>
                       </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>الأهداف الشهرية</CardTitle>
-                  <CardDescription>تقدمك نحو أهداف هذا الشهر</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div>
-                    <div className="flex justify-between text-sm mb-2">
-                      <span>الشحنات المرسلة</span>
-                      <span>32/40</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-red-600 h-2 rounded-full" style={{ width: '80%' }}></div>
                     </div>
                   </div>
                   
-                  <div>
-                    <div className="flex justify-between text-sm mb-2">
-                      <span>هدف الإيرادات</span>
-                      <span>4,800/6,000 درهم</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-green-600 h-2 rounded-full" style={{ width: '80%' }}></div>
-                    </div>
+                  <div className="flex items-center space-x-3">
+                    <Badge className={getStatusColor(pkg.status)}>
+                      {getStatusText(pkg.status)}
+                    </Badge>
+                    <span className="font-medium text-gray-900">{pkg.price}</span>
+                    <Button variant="outline" size="sm">
+                      <Eye className="h-4 w-4 mr-1" />
+                      {locale === 'ar' ? 'عرض' : 'View'}
+                    </Button>
                   </div>
-                  
-                  <div>
-                    <div className="flex justify-between text-sm mb-2">
-                      <span>رضا العملاء</span>
-                      <span>4.8/5.0</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-yellow-500 h-2 rounded-full" style={{ width: '96%' }}></div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                </div>
+              ))}
             </div>
-          </TabsContent>
-        </Tabs>
-
-        {/* Floating Components */}
-        <QuickActions locale={locale} />
-        <LiveChat locale={locale} />
+            
+            <div className="mt-6 text-center">
+              <Link href={`/${locale}/my-packages`}>
+                <Button variant="outline">
+                  {locale === 'ar' ? 'عرض جميع الطرود' : 'View All Packages'}
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   )

@@ -39,47 +39,65 @@ export default function SignIn({ params }: SignInProps) {
   const router = useRouter()
 
   useEffect(() => {
-    params.then(({ locale: paramLocale }) => {
-      setLocale(paramLocale)
-      setIsRTL(paramLocale === 'ar')
-      const selectedDict = dictionaries[paramLocale as keyof typeof dictionaries] || dictionaries.en
-      setDict(selectedDict)
-    })
+    let isMounted = true
+
+    async function init() {
+      try {
+        const p = params as any
+        const resolved = typeof p?.then === 'function' ? await p : p
+        const paramLocale = resolved?.locale
+        if (!isMounted) return
+        setLocale(paramLocale)
+        setIsRTL(paramLocale === 'ar')
+        const selectedDict = dictionaries[paramLocale as keyof typeof dictionaries] || dictionaries.en
+        setDict(selectedDict)
+      } catch {
+        // fallback
+        setLocale('fr')
+        setIsRTL(false)
+        setDict(dictionaries.en)
+      }
+    }
+
+    init()
+    return () => { isMounted = false }
   }, [params])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
-    
     try {
-      const response = await fetch('/api/auth/login-temp', {
+      // Use the real login route and include credentials so the HTTP-only cookie is stored
+      const response = await fetch('/api/auth/login', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify(credentials)
       })
-
       const data = await response.json()
 
       if (data.success) {
-        // Set auth cookies (في التطبيق الحقيقي سيكون JWT)
-        document.cookie = `auth_token=${data.token}; path=/; max-age=86400`
-        document.cookie = `user_role=${data.user.userType}; path=/; max-age=86400`
-        
-        // Redirect based on user role
-        switch (data.user.userType) {
+        // Rely on server-set HTTP-only cookie; no client-side cookie setting
+
+        // Redirect based on role
+        switch (data.user.userType || data.user.user_type) {
           case 'ADMIN':
-            router.push(`/${locale}/admin/dashboard`)
+            router.push(`/${locale}/admin/super-dashboard`)
             break
           case 'CLIENT':
             router.push(`/${locale}/client/dashboard`)
             break
           case 'DRIVER':
-            router.push(`/${locale}/livreur/dashboard`)
+            // Use 'livreur' for FR (and AR if you prefer), otherwise 'driver'
+            if (locale === 'fr' || locale === 'ar') {
+              router.push(`/${locale}/livreur/dashboard`)
+            } else {
+              router.push(`/${locale}/driver/dashboard`)
+            }
             break
           default:
-            router.push(`/${locale}`) // Fallback to homepage
+            router.push(`/${locale}`)
+            break
         }
       } else {
         alert(data.error || dict.signin?.invalidCredentials || "بيانات الدخول غير صحيحة")
@@ -173,9 +191,16 @@ export default function SignIn({ params }: SignInProps) {
                   <h3 className="font-semibold text-red-900">
                     {dict.signin?.adminLogin || "تسجيل دخول الإدارة"}
                   </h3>
-                  <p className="text-sm text-red-700">
+                  <p className="text-sm text-red-700 mb-3">
                     {dict.signin?.adminDescription || "للوصول إلى لوحة التحكم الإدارية ومراقبة النظام"}
                   </p>
+                  <Button 
+                    className="w-full bg-red-600 hover:bg-red-700" 
+                    onClick={() => router.push(`/${locale}/admin/login`)}
+                  >
+                    <Shield className="h-4 w-4 ml-2" />
+                    الانتقال إلى الصفحة الإدارية
+                  </Button>
                 </div>
               </TabsContent>
             </Tabs>

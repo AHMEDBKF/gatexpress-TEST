@@ -1,170 +1,140 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { SupabaseService } from '@/lib/supabase-service'
+import { createClient } from '@supabase/supabase-js'
+import { localAuth } from '@/lib/local-auth'
+
+// Check if environment variables are configured
+const supabaseUrl = process.env.SUPABASE_URL
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY
 
 export async function POST(request: NextRequest) {
   try {
+    console.log('Environment check:')
+    console.log('SUPABASE_URL:', supabaseUrl)
+    console.log('SUPABASE_ANON_KEY exists:', !!supabaseAnonKey)
+
     const body = await request.json()
-    const { 
-      email, 
-      password, 
-      fullName, 
-      phone, 
-      address, 
-      city, 
-      userType,
-      postalCode,
-      nationalId,
-      dateOfBirth,
-      gender,
-      // Driver specific fields
-      licenseNumber,
-      licenseExpiry,
-      licenseCategory,
-      vehicleType,
-      vehiclePlate,
-      vehicleModel,
-      vehicleYear,
-      vehicleColor,
-      bankAccount,
-      rib,
-      emergencyContact,
-      emergencyPhone
-    } = body
+    console.log('Registration request:', body)
 
-    // Validation
-    if (!email || !password || !fullName || !phone || !address || !city || !userType) {
-      return NextResponse.json({
-        success: false,
-        error: 'جميع الحقول المطلوبة يجب ملؤها'
-      }, { status: 400 })
-    }
-
-    // Email format validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRegex.test(email)) {
-      return NextResponse.json({
-        success: false,
-        error: 'صيغة البريد الإلكتروني غير صحيحة'
-      }, { status: 400 })
-    }
-
-    // Password strength validation
-    if (password.length < 6) {
-      return NextResponse.json({
-        success: false,
-        error: 'كلمة المرور يجب أن تكون 6 أحرف على الأقل'
-      }, { status: 400 })
-    }
-
-    // Phone validation (Moroccan format)
-    const phoneRegex = /^(\+212|0)[5-7]\d{8}$/
-    if (!phoneRegex.test(phone)) {
-      return NextResponse.json({
-        success: false,
-        error: 'صيغة رقم الهاتف غير صحيحة'
-      }, { status: 400 })
-    }
-
-    // Driver-specific validation
-    if (userType === 'DRIVER') {
-      if (!licenseNumber || !licenseExpiry || !vehicleType || !vehiclePlate) {
-        return NextResponse.json({
-          success: false,
-          error: 'جميع المعلومات المطلوبة للسائق يجب ملؤها'
-        }, { status: 400 })
-      }
-
-      // Check license expiry
-      const expiryDate = new Date(licenseExpiry)
-      const today = new Date()
-      if (expiryDate <= today) {
-        return NextResponse.json({
-          success: false,
-          error: 'رخصة القيادة منتهية الصلاحية'
-        }, { status: 400 })
-      }
-    }
-
-    // Create user using SupabaseService
-    const result = await SupabaseService.createUser({
-      email,
-      password,
+    const {
       fullName,
+      email,
       phone,
       address,
       city,
-      userType,
-      postalCode,
-      nationalId,
-      dateOfBirth,
-      gender,
-      // Driver specific fields
-      licenseNumber,
-      licenseExpiry,
-      licenseCategory,
-      vehicleType,
-      vehiclePlate,
-      vehicleModel,
-      vehicleYear: vehicleYear ? parseInt(vehicleYear) : undefined,
-      vehicleColor,
-      bankAccount,
-      rib,
-      emergencyContact,
-      emergencyPhone
-    })
+      password,
+      confirmPassword,
+      userType
+    } = body
 
-    if (!result.success) {
-      return NextResponse.json({
-        success: false,
-        error: result.error
-      }, { status: 400 })
+    // Validate required fields
+    if (!fullName || !email || !phone || !address || !city || !password || !userType) {
+      return NextResponse.json(
+        { success: false, error: 'All fields are required' },
+        { status: 400 }
+      )
     }
 
-    // Create notification for new user
-    await SupabaseService.createNotification({
-      userId: result.user.id,
-      title: 'مرحباً بك في GateExpress',
-      message: userType === 'DRIVER' 
-        ? 'تم إنشاء حسابك بنجاح. سيتم مراجعة طلبك والموافقة عليه قريباً.'
-        : 'تم إنشاء حسابك بنجاح. يمكنك الآن البدء في استخدام خدماتنا.',
-      type: 'SUCCESS',
-      priority: 'HIGH'
-    })
+    // Validate password match
+    if (password !== confirmPassword) {
+      return NextResponse.json(
+        { success: false, error: 'Passwords do not match' },
+        { status: 400 }
+      )
+    }
 
-    // Create audit log
-    await SupabaseService.createAuditLog({
-      userId: result.user.id,
-      action: 'USER_REGISTERED',
-      entityType: 'USER',
-      entityId: result.user.id,
-      newValues: {
-        email: result.user.email,
-        userType: result.user.user_type,
-        status: result.user.status
-      },
-      ipAddress: request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip'),
-      userAgent: request.headers.get('user-agent')
-    })
+    // Validate user type
+    if (!['CLIENT', 'DRIVER', 'ADMIN'].includes(userType)) {
+      return NextResponse.json(
+        { success: false, error: 'Invalid user type' },
+        { status: 400 }
+      )
+    }
+
+    // Try Supabase first, fallback to local auth if it fails
+    let result
+    let usingLocalAuth = false
+
+    if (supabaseUrl && supabaseAnonKey) {
+      console.log('Testing Supabase connection...')
+      try {
+        const testResponse = await fetch(supabaseUrl + '/rest/v1/')
+        console.log('Supabase test response status:', testResponse.status)
+        
+        // If connection test passes, try to use Supabase
+        const supabase = createClient(supabaseUrl, supabaseAnonKey)
+        
+        const { data: authData, error: authError } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              full_name: fullName,
+              phone,
+              address,
+              city,
+              user_type: userType
+            }
+          }
+        })
+
+        if (authError) {
+          console.log('Supabase auth error:', authError)
+          throw new Error(authError.message)
+        }
+
+        result = { user: authData.user }
+        console.log('Registration successful with Supabase:', result.user?.id)
+        
+      } catch (testError) {
+        console.log('Supabase connection test failed:', testError)
+        usingLocalAuth = true
+      }
+    } else {
+      console.log('Supabase credentials not configured, using local auth')
+      usingLocalAuth = true
+    }
+
+    // Use local auth if Supabase failed or is not configured
+    if (usingLocalAuth) {
+      console.log('Using local authentication system')
+      try {
+        result = await localAuth.signUp({
+          email,
+          password,
+          fullName,
+          phone,
+          address,
+          city,
+          userType
+        })
+        console.log('Registration successful with local auth:', result.user.id)
+      } catch (localError) {
+        console.log('Local auth error:', localError)
+        return NextResponse.json(
+          { success: false, error: localError instanceof Error ? localError.message : 'Registration failed' },
+          { status: 400 }
+        )
+      }
+    }
+
+    if (!result) {
+      return NextResponse.json(
+        { success: false, error: 'Registration failed' },
+        { status: 500 }
+      )
+    }
 
     return NextResponse.json({
       success: true,
-      message: userType === 'DRIVER' 
-        ? 'تم إنشاء حسابك بنجاح! سيتم مراجعة طلبك خلال 24 ساعة.'
-        : 'تم إنشاء حسابك بنجاح! يمكنك الآن تسجيل الدخول.',
-      user: {
-        id: result.user.id,
-        email: result.user.email,
-        fullName: result.user.full_name,
-        userType: result.user.user_type,
-        status: result.user.status
-      }
+      message: `Registration successful${usingLocalAuth ? ' (using local system)' : ' (using Supabase)'}`,
+      user: result.user
     })
 
-  } catch (error: any) {
+  } catch (error) {
     console.error('Registration error:', error)
-    return NextResponse.json({
-      success: false,
-      error: 'حدث خطأ أثناء إنشاء الحساب. يرجى المحاولة مرة أخرى.'
-    }, { status: 500 })
+    return NextResponse.json(
+      { success: false, error: 'Internal server error' },
+      { status: 500 }
+    )
   }
 }

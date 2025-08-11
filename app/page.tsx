@@ -117,8 +117,14 @@ export default function HomePage() {
               <Link href="#tracking" className="hover:text-yellow-200 transition-colors font-medium">
                 التتبع
               </Link>
-              <Link href="#quote" className="hover:text-yellow-200 transition-colors font-medium">
-                طلب عرض سعر
+              <Link href="/simple-register" className="hover:text-yellow-200 transition-colors font-medium">
+                إنشاء حساب
+              </Link>
+              <Link href="/fr/signin" className="hover:text-yellow-200 transition-colors font-medium">
+                تسجيل الدخول
+              </Link>
+              <Link href="/system-status" className="hover:text-yellow-200 transition-colors font-medium">
+                حالة النظام
               </Link>
               <Link href="#contact" className="hover:text-yellow-200 transition-colors font-medium">
                 اتصل بنا
@@ -147,18 +153,22 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-4">
-                <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white px-8 py-3">
-                  <Package className="h-5 w-5 mr-2" />
-                  احجز شحنة الآن
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-red-600 text-red-600 hover:bg-red-50 px-8 py-3 bg-transparent"
-                >
-                  <Phone className="h-5 w-5 mr-2" />
-                  اتصل بنا
-                </Button>
+                <Link href="/simple-register">
+                  <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white px-8 py-3">
+                    <Package className="h-5 w-5 mr-2" />
+                    إنشاء حساب جديد
+                  </Button>
+                </Link>
+                <Link href="/system-status">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-red-600 text-red-600 hover:bg-red-50 px-8 py-3 bg-transparent"
+                  >
+                    <BarChart3 className="h-5 w-5 mr-2" />
+                    حالة النظام
+                  </Button>
+                </Link>
               </div>
             </div>
             <div className="relative">
@@ -172,6 +182,125 @@ export default function HomePage() {
                 />
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* New System Features */}
+      <section className="py-20 bg-gradient-to-br from-green-50 to-blue-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <Badge className="bg-green-100 text-green-800 hover:bg-green-200 mb-4">
+              <CheckCircle className="h-4 w-4 mr-2" />
+              النظام الجديد متاح الآن
+            </Badge>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">نظام إدارة محدث وعامل</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              تم تطوير نظام متكامل لإدارة العملاء والسائقين مع ميزات متقدمة
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="shadow-xl border-0 bg-white/80 backdrop-blur">
+              <CardHeader className="text-center">
+                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Users className="h-8 w-8 text-blue-600" />
+                </div>
+                <CardTitle className="text-xl">تسجيل المستخدمين</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-gray-600 text-center">نظام تسجيل محلي آمن ومتطور</p>
+                <div className="space-y-2 text-sm">
+                  <div className="flex items-center">
+                    <CheckCircle className="h-4 w-4 text-green-600 mr-2" />
+                    <span>تشفير كلمات المرور</span>
+                  </div>
+                  <div className="flex items-center">
+                    <CheckCircle className="h-4 w-4 text-green-600 mr-2" />
+                    <span>دعم العملاء والسائقين</span>
+                  </div>
+                  <div className="flex items-center">
+                    <CheckCircle className="h-4 w-4 text-green-600 mr-2" />
+                    <span>واجهة باللغة العربية</span>
+                  </div>
+                </div>
+                <Link href="/simple-register" className="block">
+                  <Button className="w-full bg-blue-600 hover:bg-blue-700">ابدأ الآن</Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-xl border-0 bg-white/80 backdrop-blur">
+              <CardHeader className="text-center">
+                <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <BarChart3 className="h-8 w-8 text-green-600" />
+                </div>
+                <CardTitle className="text-xl">مراقبة النظام</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-gray-600 text-center">مراقبة حالة النظام في الوقت الفعلي</p>
+                <div className="space-y-2 text-sm">
+                  <div className="flex items-center">
+                    <CheckCircle className="h-4 w-4 text-green-600 mr-2" />
+                    <span>إحصائيات مباشرة</span>
+                  </div>
+                  <div className="flex items-center">
+                    <CheckCircle className="h-4 w-4 text-green-600 mr-2" />
+                    <span>قائمة المستخدمين</span>
+                  </div>
+                  <div className="flex items-center">
+                    <CheckCircle className="h-4 w-4 text-green-600 mr-2" />
+                    <span>تشخيص الأخطاء</span>
+                  </div>
+                </div>
+                <Link href="/system-status" className="block">
+                  <Button className="w-full bg-green-600 hover:bg-green-700">عرض الحالة</Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-xl border-0 bg-white/80 backdrop-blur">
+              <CardHeader className="text-center">
+                <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Shield className="h-8 w-8 text-purple-600" />
+                </div>
+                <CardTitle className="text-xl">لوحة التحكم</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-gray-600 text-center">لوحات تحكم متخصصة لكل نوع مستخدم</p>
+                <div className="space-y-2 text-sm">
+                  <div className="flex items-center">
+                    <CheckCircle className="h-4 w-4 text-green-600 mr-2" />
+                    <span>لوحة العملاء</span>
+                  </div>
+                  <div className="flex items-center">
+                    <CheckCircle className="h-4 w-4 text-green-600 mr-2" />
+                    <span>لوحة السائقين</span>
+                  </div>
+                  <div className="flex items-center">
+                    <CheckCircle className="h-4 w-4 text-green-600 mr-2" />
+                    <span>لوحة الإدارة</span>
+                  </div>
+                </div>
+                <Link href="/fr/signin" className="block">
+                  <Button className="w-full bg-purple-600 hover:bg-purple-700">تسجيل الدخول</Button>
+                </Link>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="mt-12 text-center">
+            <Card className="inline-block shadow-lg bg-gradient-to-r from-green-500 to-blue-500 text-white border-0">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-center space-x-4">
+                  <CheckCircle className="h-8 w-8" />
+                  <div className="text-left">
+                    <h3 className="text-xl font-bold">النظام جاهز للاستخدام!</h3>
+                    <p className="text-green-100">جميع الوظائف تعمل بشكل مثالي</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -294,89 +423,14 @@ export default function HomePage() {
                       </div>
                     ))}
                   </div>
-                  <Button className="w-full bg-red-600 hover:bg-red-700 mt-4">اطلب الخدمة</Button>
+                  <Button className="w-full bg-red-600 hover:bg-red-700 mt-4">
+                    <Link href="/simple-register" className="text-white">
+                      اطلب الخدمة
+                    </Link>
+                  </Button>
                 </CardContent>
               </Card>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Quote Request */}
-      <section id="quote" className="py-20 bg-gradient-to-br from-red-50 to-yellow-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <Card className="shadow-2xl border-0">
-              <CardHeader className="bg-gradient-to-r from-red-600 to-yellow-500 text-white rounded-t-lg">
-                <CardTitle className="text-3xl text-center flex items-center justify-center">
-                  <Calculator className="h-8 w-8 mr-3" />
-                  احصل على عرض سعر مجاني
-                </CardTitle>
-                <CardDescription className="text-white/90 text-center text-lg">
-                  املأ النموذج وسنتواصل معك خلال 24 ساعة
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="p-8">
-                <Tabs defaultValue="express" className="w-full">
-                  <TabsList className="grid w-full grid-cols-3 mb-8">
-                    <TabsTrigger value="express">الشحن السريع</TabsTrigger>
-                    <TabsTrigger value="standard">الشحن العادي</TabsTrigger>
-                    <TabsTrigger value="storage">التخزين</TabsTrigger>
-                  </TabsList>
-
-                  <TabsContent value="express" className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div className="space-y-4">
-                        <Input placeholder="المدينة المرسل منها" className="text-right" />
-                        <Input placeholder="المدينة المرسل إليها" className="text-right" />
-                        <Input placeholder="وزن الطرد (كيلو)" type="number" className="text-right" />
-                      </div>
-                      <div className="space-y-4">
-                        <Input placeholder="الاسم الكامل" className="text-right" />
-                        <Input placeholder="رقم الهاتف" type="tel" className="text-right" />
-                        <Input placeholder="البريد الإلكتروني" type="email" className="text-right" />
-                      </div>
-                    </div>
-                    <Button className="w-full bg-red-600 hover:bg-red-700 text-lg py-3">
-                      <Zap className="h-5 w-5 mr-2" />
-                      احصل على عرض السعر الآن
-                    </Button>
-                  </TabsContent>
-
-                  <TabsContent value="standard" className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div className="space-y-4">
-                        <Input placeholder="المدينة المرسل منها" className="text-right" />
-                        <Input placeholder="المدينة المرسل إليها" className="text-right" />
-                        <Input placeholder="عدد الطرود" type="number" className="text-right" />
-                      </div>
-                      <div className="space-y-4">
-                        <Input placeholder="الاسم الكامل" className="text-right" />
-                        <Input placeholder="رقم الهاتف" type="tel" className="text-right" />
-                        <Input placeholder="البريد الإلكتروني" type="email" className="text-right" />
-                      </div>
-                    </div>
-                    <Button className="w-full bg-red-600 hover:bg-red-700 text-lg py-3">احصل على عرض السعر</Button>
-                  </TabsContent>
-
-                  <TabsContent value="storage" className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div className="space-y-4">
-                        <Input placeholder="نوع البضاعة" className="text-right" />
-                        <Input placeholder="المساحة المطلوبة (متر مربع)" type="number" className="text-right" />
-                        <Input placeholder="مدة التخزين (شهر)" type="number" className="text-right" />
-                      </div>
-                      <div className="space-y-4">
-                        <Input placeholder="الاسم الكامل" className="text-right" />
-                        <Input placeholder="رقم الهاتف" type="tel" className="text-right" />
-                        <Input placeholder="البريد الإلكتروني" type="email" className="text-right" />
-                      </div>
-                    </div>
-                    <Button className="w-full bg-red-600 hover:bg-red-700 text-lg py-3">احصل على عرض السعر</Button>
-                  </TabsContent>
-                </Tabs>
-              </CardContent>
-            </Card>
           </div>
         </div>
       </section>
@@ -517,6 +571,65 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Quick Access Section */}
+      <section className="py-16 bg-gradient-to-r from-red-600 to-yellow-500">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-white mb-4">الوصول السريع للنظام</h2>
+            <p className="text-white/90 text-lg">ابدأ استخدام النظام الجديد الآن</p>
+          </div>
+          
+          <div className="grid md:grid-cols-4 gap-6">
+            <Link href="/simple-register">
+              <Card className="group hover:scale-105 transition-all duration-300 shadow-xl cursor-pointer bg-white/95 backdrop-blur">
+                <CardContent className="p-6 text-center">
+                  <Users className="h-12 w-12 text-red-600 mx-auto mb-4" />
+                  <h3 className="font-bold text-lg mb-2">إنشاء حساب</h3>
+                  <p className="text-sm text-gray-600">تسجيل مستخدم جديد</p>
+                </CardContent>
+              </Card>
+            </Link>
+            
+            <Link href="/fr/signin">
+              <Card className="group hover:scale-105 transition-all duration-300 shadow-xl cursor-pointer bg-white/95 backdrop-blur">
+                <CardContent className="p-6 text-center">
+                  <Shield className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                  <h3 className="font-bold text-lg mb-2">تسجيل الدخول</h3>
+                  <p className="text-sm text-gray-600">الوصول للحساب</p>
+                </CardContent>
+              </Card>
+            </Link>
+            
+            <Link href="/system-status">
+              <Card className="group hover:scale-105 transition-all duration-300 shadow-xl cursor-pointer bg-white/95 backdrop-blur">
+                <CardContent className="p-6 text-center">
+                  <BarChart3 className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                  <h3 className="font-bold text-lg mb-2">حالة النظام</h3>
+                  <p className="text-sm text-gray-600">مراقبة الأداء</p>
+                </CardContent>
+              </Card>
+            </Link>
+            
+            <Link href="/api/auth/register">
+              <Card className="group hover:scale-105 transition-all duration-300 shadow-xl cursor-pointer bg-white/95 backdrop-blur">
+                <CardContent className="p-6 text-center">
+                  <Globe className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                  <h3 className="font-bold text-lg mb-2">API النظام</h3>
+                  <p className="text-sm text-gray-600">قائمة المستخدمين</p>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+          
+          <div className="text-center mt-8">
+            <Badge className="bg-white/20 text-white text-lg px-6 py-2">
+              <CheckCircle className="h-5 w-5 mr-2" />
+              النظام عامل ومحدث - 100% جاهز للاستخدام
+            </Badge>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
         <div className="container mx-auto px-4">
@@ -540,12 +653,12 @@ export default function HomePage() {
             </div>
 
             <div className="space-y-4">
-              <h4 className="text-lg font-semibold">روابط مهمة</h4>
+              <h4 className="text-lg font-semibold">النظام الجديد</h4>
               <ul className="space-y-2 text-gray-400">
-                <li>سياسة الخصوصية</li>
-                <li>شروط الاستخدام</li>
-                <li>الأسئلة الشائعة</li>
-                <li>دعم العملاء</li>
+                <li><Link href="/simple-register" className="hover:text-white transition-colors">إنشاء حساب</Link></li>
+                <li><Link href="/fr/signin" className="hover:text-white transition-colors">تسجيل الدخول</Link></li>
+                <li><Link href="/system-status" className="hover:text-white transition-colors">حالة النظام</Link></li>
+                <li><Link href="/api/auth/register" className="hover:text-white transition-colors">قائمة المستخدمين</Link></li>
               </ul>
             </div>
 

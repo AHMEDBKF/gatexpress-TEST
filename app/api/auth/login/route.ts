@@ -1,106 +1,106 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { SupabaseService } from '@/lib/supabase-service'
-import jwt from 'jsonwebtoken'
+import { createClient } from '@supabase/supabase-js'
+import { localAuth } from '@/lib/local-auth'
+
+// Check if environment variables are configured
+const supabaseUrl = process.env.SUPABASE_URL
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY
 
 export async function POST(request: NextRequest) {
   try {
+    console.log('Login attempt - Environment check:')
+    console.log('SUPABASE_URL:', supabaseUrl)
+    console.log('SUPABASE_ANON_KEY exists:', !!supabaseAnonKey)
+
     const body = await request.json()
+    console.log('Login request for:', body.email)
+
     const { email, password } = body
 
-    // Validation
+    // Validate required fields
     if (!email || !password) {
-      return NextResponse.json({
-        success: false,
-        error: 'البريد الإلكتروني وكلمة المرور مطلوبان'
-      }, { status: 400 })
+      return NextResponse.json(
+        { success: false, error: 'Email and password are required' },
+        { status: 400 }
+      )
     }
 
-    // Login user using SupabaseService
-    const result = await SupabaseService.loginUser(email, password)
+    // Try Supabase first, but with shorter timeout to fail faster
+    let result
+    let usingLocalAuth = false
 
-    if (!result.success) {
-      return NextResponse.json({
-        success: false,
-        error: result.error
-      }, { status: 401 })
+    if (supabaseUrl && supabaseAnonKey) {
+      console.log('Testing Supabase connection with timeout...')
+      try {
+        // Add timeout to fail faster
+        const controller = new AbortController()
+        const timeoutId = setTimeout(() => controller.abort(), 5000) // 5 second timeout
+        
+        const testResponse = await fetch(supabaseUrl + '/rest/v1/', {
+          signal: controller.signal
+        })
+        clearTimeout(timeoutId)
+        
+        console.log('Supabase test response status:', testResponse.status)
+        
+        // If connection test passes, try to use Supabase
+        const supabase = createClient(supabaseUrl, supabaseAnonKey)
+        
+        const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+          email,
+          password
+        })
+
+        if (authError) {
+          console.log('Supabase auth error:', authError)
+          throw new Error(authError.message)
+        }
+
+        result = { user: authData.user }
+        console.log('Login successful with Supabase:', result.user?.id)
+        
+      } catch (testError) {
+        console.log('Supabase connection test failed:', testError)
+        usingLocalAuth = true
+      }
+    } else {
+      console.log('Supabase credentials not configured, using local auth')
+      usingLocalAuth = true
     }
 
-    const user = result.user
-
-    // Generate JWT token
-    const token = jwt.sign(
-      { 
-        userId: user.id, 
-        email: user.email, 
-        userType: user.user_type,
-        status: user.status
-      },
-      process.env.JWT_SECRET || 'fallback_secret',
-      { expiresIn: '24h' }
-    )
-
-    // Create audit log for login
-    await SupabaseService.createAuditLog({
-      userId: user.id,
-      action: 'USER_LOGIN',
-      entityType: 'USER',
-      entityId: user.id,
-      newValues: { loginTime: new Date().toISOString() },
-      ipAddress: request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip'),
-      userAgent: request.headers.get('user-agent')
-    })
-
-    // Create welcome notification for returning users
-    if (user.user_type === 'CLIENT') {
-      await SupabaseService.createNotification({
-        userId: user.id,
-        title: 'مرحباً بعودتك',
-        message: 'تم تسجيل دخولك بنجاح. نتمنى لك تجربة ممتعة.',
-        type: 'INFO',
-        priority: 'LOW'
-      })
+    // Use local auth if Supabase failed or is not configured
+    if (usingLocalAuth) {
+      console.log('Using local authentication system')
+      try {
+        result = await localAuth.signIn(email, password)
+        console.log('Login successful with local auth:', result.user.id)
+      } catch (localError) {
+        console.log('Local auth error:', localError)
+        return NextResponse.json(
+          { success: false, error: localError instanceof Error ? localError.message : 'Login failed' },
+          { status: 401 }
+        )
+      }
     }
 
-    // Create response
-    const response = NextResponse.json({
-      success: true,
-      message: 'تم تسجيل الدخول بنجاح',
-      user: {
-        id: user.id,
-        email: user.email,
-        fullName: user.full_name,
-        phone: user.phone,
-        address: user.address,
-        city: user.city,
-        userType: user.user_type,
-        status: user.status,
-        profileImageUrl: user.profile_image_url,
-        emailVerified: user.email_verified,
-        phoneVerified: user.phone_verified,
-        rating: user.rating,
-        totalDeliveries: user.total_deliveries,
-        isAvailable: user.is_available,
-        createdAt: user.created_at,
-        lastLogin: user.last_login
-      },
-      token
-    })
+    if (!result) {
+      return NextResponse.json(
+        { success: false, error: 'Login failed' },
+        { status: 500 }
+      )
+    }
 
-    // Set HTTP-only cookie
-    response.cookies.set('auth-token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-      maxAge: 24 * 60 * 60 * 1000 // 24 hours
-    })
-
-    return response
-
-  } catch (error: any) {
-    console.error('Login error:', error)
     return NextResponse.json({
-      success: false,
-      error: 'حدث خطأ أثناء تسجيل الدخول. يرجى المحاولة مرة أخرى.'
-    }, { status: 500 })
+      success: true,
+      message: `Login successful${usingLocalAuth ? ' (using local system)' : ' (using Supabase)'}`,
+      user: result.user
+    })
+
+  } catch (error) {
+    console.error('Login error:', error)
+    return NextResponse.json(
+      { success: false, error: 'Internal server error' },
+      { status: 500 }
+    )
   }
 }

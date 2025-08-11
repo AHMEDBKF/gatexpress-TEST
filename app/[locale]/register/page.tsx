@@ -19,7 +19,7 @@ const dictionaries = {
 import React from "react"
 
 interface RegisterChoiceProps {
-  params: Promise<{ locale: string }>
+  params: { locale: string }
 }
 
 function RegisterChoiceComponent({ locale }: { locale: string }) {
@@ -133,7 +133,7 @@ function RegisterChoiceComponent({ locale }: { locale: string }) {
   )
 }
 
-export default async function RegisterChoice({ params }: RegisterChoiceProps) {
-  const { locale } = await params
+export default function RegisterChoice({ params }: RegisterChoiceProps) {
+  const { locale } = params
   return <RegisterChoiceComponent locale={locale} />
 }

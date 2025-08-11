@@ -26,21 +26,21 @@ const dictionaries = {
 }
 
 interface HomePageProps {
-  params: Promise<{ locale: string }>
+  params: { locale: string }
 }
 
 export default function HomePage({ params }: HomePageProps) {
-  const [dict, setDict] = useState(dictionaries.en) // Default to English
+  // Use a flexible type for dictionaries to accommodate different shapes
+  const [dict, setDict] = useState<any>(dictionaries.en as any)
   const [locale, setLocale] = useState('en')
   const [isRTL, setIsRTL] = useState(false)
 
   useEffect(() => {
-    params.then(({ locale: paramLocale }) => {
-      setLocale(paramLocale)
-      setIsRTL(paramLocale === 'ar')
-      const selectedDict = dictionaries[paramLocale as keyof typeof dictionaries] || dictionaries.en
-      setDict(selectedDict)
-    })
+    const paramLocale = params?.locale
+    setLocale(paramLocale)
+    setIsRTL(paramLocale === 'ar')
+    const selectedDict = (dictionaries as any)[paramLocale] || dictionaries.en
+    setDict(selectedDict as any)
   }, [params])
 
   const stats = [
@@ -82,6 +82,12 @@ export default function HomePage({ params }: HomePageProps) {
                   <button className="border-red-600 text-red-600 hover:bg-red-50 px-8 py-3 rounded-md text-lg font-medium transition-colors bg-transparent border flex items-center">
                     <Phone className="h-5 w-5 mr-2" />
                     {dict?.hero?.callUs || "Call Us"}
+                  </button>
+                </Link>
+                <Link href={`/${locale}/admin/login`}>
+                  <button className="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-md text-lg font-medium transition-colors flex items-center shadow-lg">
+                    <Shield className="h-5 w-5 mr-2" />
+                    Admin
                   </button>
                 </Link>
               </div>

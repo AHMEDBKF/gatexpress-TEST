@@ -1,1 +1,71 @@
-{}
+{
+  "header": {
+    "home": "Home",
+    "services": "Services",
+    "tracking": "Tracking",
+    "contact": "Contact",
+    "signin": "Sign In",
+    "register": "Register"
+  },
+  "hero": {
+    "title": "Fast and Reliable Transport Solutions",
+    "subtitle": "Professional logistics services across Morocco with real-time tracking",
+    "trackPackage": "Track Package",
+    "getQuote": "Get Quote"
+  },
+  "tracking": {
+    "title": "Track Your Package",
+    "subtitle": "Enter your tracking number to get real-time updates",
+    "placeholder": "Enter tracking number",
+    "track": "Track",
+    "status": {
+      "delivered": "Delivered",
+      "inTransit": "In Transit",
+      "pending": "Pending"
+    }
+  },
+  "services": {
+    "title": "Our Services",
+    "landTransport": {
+      "title": "Land Transport",
+      "description": "Fast and secure transport services between all Moroccan cities"
+    },
+    "expressShipping": {
+      "title": "Express Shipping",
+      "description": "Urgent shipping services for important packages and documents"
+    },
+    "secureStorage": {
+      "title": "Secure Storage",
+      "description": "Modern and secure warehouses for goods storage"
+    },
+    "importExport": {
+      "title": "Import & Export",
+      "description": "Complete services for international trade and customs procedures"
+    }
+  },
+  "stats": {
+    "packagesDelivered": "Packages Delivered",
+    "happyClients": "Happy Clients",
+    "vehicles": "Vehicles",
+    "citiesCovered": "Cities Covered"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "signin": {
+    "title": "Sign In",
+    "subtitle": "Access your account",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign In",
+    "client": "Client",
+    "driver": "Driver",
+    "admin": "Admin",
+    "demoCredentials": "Demo Credentials",
+    "invalidCredentials": "Invalid credentials",
+    "loginFailed": "Login failed. Please try again."
+  }
+}

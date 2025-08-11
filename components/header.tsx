@@ -53,6 +53,13 @@ export function Header({ dict, locale, isRTL }: HeaderProps) {
             {/* Auth Buttons */}
             <div className={`flex items-center space-x-4 ${isRTL ? "space-x-reverse" : ""}`}>
               <Link 
+                href={`/${locale}/admin/login`} 
+                className="hidden md:flex items-center space-x-1 text-xs bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-full transition-colors font-medium"
+              >
+                <span>🔐</span>
+                <span>Admin</span>
+              </Link>
+              <Link 
                 href={`/${locale}/signin`} 
                 className="flex items-center space-x-2 text-white hover:text-yellow-200 transition-colors font-medium"
               >
@@ -124,6 +131,14 @@ export function Header({ dict, locale, isRTL }: HeaderProps) {
               
               {/* Mobile Auth Buttons */}
               <div className="border-t border-white/20 pt-4 mt-4 space-y-3">
+                <Link
+                  href={`/${locale}/admin/login`}
+                  className="flex items-center space-x-2 bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-md transition-colors font-medium text-sm"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <span>🔐</span>
+                  <span>Admin Login</span>
+                </Link>
                 <Link
                   href={`/${locale}/signin`}
                   className="flex items-center space-x-2 text-white hover:text-yellow-200 transition-colors font-medium py-2"
