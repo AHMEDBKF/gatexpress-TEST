@@ -10,7 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { 
   MapPin, 
   Navigation, 
-  Route,
+  Router,
   Clock,
   Fuel,
   AlertTriangle,

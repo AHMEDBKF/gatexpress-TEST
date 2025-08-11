@@ -33,7 +33,7 @@ export default function SignIn({ params }: SignInProps) {
   const [credentials, setCredentials] = useState({ email: "", password: "" })
   const [isLoading, setIsLoading] = useState(false)
   const [activeTab, setActiveTab] = useState("client")
-  const [dict, setDict] = useState(dictionaries.en) // Default to English
+  const [dict, setDict] = useState<any>(dictionaries.en) // Use any to fix type issues
   const [locale, setLocale] = useState('en')
   const [isRTL, setIsRTL] = useState(false)
   const router = useRouter()

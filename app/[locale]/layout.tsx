@@ -1,11 +1,7 @@
 import React from "react"
 import type { Metadata } from "next"
-import { Inter, Cairo } from "next/font/google"
 import "../globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-
-const inter = Inter({ subsets: ["latin"] })
-const cairo = Cairo({ subsets: ["arabic"] })
 
 export async function generateStaticParams() {
   return [{ locale: "ar" }, { locale: "en" }, { locale: "fr" }, { locale: "es" }]
@@ -28,7 +24,12 @@ export default function RootLayout({
 
   return (
     <html lang={locale} dir={isRTL ? "rtl" : "ltr"} suppressHydrationWarning>
-      <body className={isRTL ? cairo.className : inter.className} suppressHydrationWarning>
+      <body 
+        style={{ 
+          fontFamily: isRTL ? 'system-ui, -apple-system, sans-serif' : 'system-ui, -apple-system, sans-serif'
+        }} 
+        suppressHydrationWarning
+      >
         <ThemeProvider 
           attribute="class" 
           defaultTheme="light" 
